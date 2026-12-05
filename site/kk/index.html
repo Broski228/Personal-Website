@@ -13,18 +13,23 @@
   <a class="skip" href="#about">Негізгі мазмұнға өту</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true"></span>Alinur</a>
-      <details class="mobile-nav">
+      <a class="brand" href="#about">Alinur</a>
+      <nav class="primary-nav" aria-label="Бөлімдерге жылдам өту">
+        <a href="#projects">Жобалар</a>
+        <a href="#education">Білім</a>
+        <a href="#contact">Байланыс</a>
+      </nav>
+      <details class="section-menu">
         <summary>Бөлімдер</summary>
         <nav aria-label="Бөлімдер">
           <ul class="section-links">
             <li><a href="#about">Өзім туралы</a></li>
+            <li><a href="#projects">Жобалар</a></li>
             <li><a href="#education">Білім</a></li>
             <li><a href="#courses">Пәндер</a></li>
-            <li><a href="#projects">Жобалар</a></li>
-            <li><a href="#interests">Қызығушылықтар</a></li>
-            <li><a href="#achievements">Жетістіктер</a></li>
             <li><a href="#activities">Белсенділік</a></li>
+            <li><a href="#achievements">Жетістіктер</a></li>
+            <li><a href="#interests">Қызығушылықтар</a></li>
             <li><a href="#plans">Жоспарлар</a></li>
             <li><a href="#contact">Байланыс</a></li>
           </ul>
@@ -38,44 +43,55 @@
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <nav aria-label="Бөлімдер">
-        <h2>Бөлімдер</h2>
-        <ul class="section-links">
-          <li><a href="#about">Өзім туралы</a></li>
-          <li><a href="#education">Білім</a></li>
-          <li><a href="#courses">Пәндер</a></li>
-          <li><a href="#projects">Жобалар</a></li>
-          <li><a href="#interests">Қызығушылықтар</a></li>
-          <li><a href="#achievements">Жетістіктер</a></li>
-          <li><a href="#activities">Белсенділік</a></li>
-          <li><a href="#plans">Жоспарлар</a></li>
-          <li><a href="#contact">Байланыс</a></li>
-        </ul>
-      </nav>
-    </aside>
-
-    <main>
-      <section id="about" class="hero" aria-labelledby="about-title" tabindex="-1">
-        <h1 id="about-title">Alinur</h1>
+  <main>
+    <section id="about" class="hero" aria-labelledby="about-title" tabindex="-1">
+      <h1 id="about-title">Alinur</h1>
+      <div class="hero-intro">
         <p>ҚБТУ-да аппараттық және бағдарламалық қамтамасыз ету бағыты бойынша оқимын</p>
-        <noscript>
-          <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
-            Осы бөлімді басқа тілде оқу · <a href="../ru/#about" lang="ru" hreflang="ru">Русский</a> <a href="../#about" lang="en" hreflang="en">English</a>
-          </nav>
-        </noscript>
-      </section>
+        <a class="button button-primary" href="#projects">Жобаларды көру</a>
+      </div>
+      <noscript>
+        <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
+          Осы бөлімді басқа тілде оқу · <a href="../ru/#about" lang="ru" hreflang="ru">Русский</a> <a href="../#about" lang="en" hreflang="en">English</a>
+        </nav>
+      </noscript>
+    </section>
 
-      <section id="education" class="content-section" aria-labelledby="education-title" tabindex="-1">
+    <section id="projects" class="featured" aria-labelledby="projects-title" tabindex="-1">
+      <h2 id="projects-title">Жобалар</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>Қазақстандағы IT еңбек нарығын талдау</h3>
+          <p>Python бағдарламасы hh.kz сайтынан бос жұмыс орындары туралы деректерді жинайды, тазартады, қайталанатын жазбаларды алып тастайды және SQLite дерекқорына жүктейді.</p>
+          <p class="project-contribution"><strong>Менің үлесім.</strong> Деректерді жинау, тазарту және жүктеу қадамдарын автоматтандыру үшін Apache Airflow платформасында DAG құрдым. Оның 24 сағатта ең көбі бір рет орындалуын жоспарладым, журнал жүргізуді және сәтсіз аяқталған тапсырмаларды қайталауды баптадым. Жұмыс процесінің сәтті орындалғанын тексердім.</p>
+          <a href="https://github.com/Broski228/Kazakhstan-IT-Job-Market-Intelligence" aria-label="GitHub-та көру · Қазақстандағы IT еңбек нарығын талдау">GitHub-та көру</a>
+        </article>
+        <article class="project">
+          <h3>Паркинсон ауруын зерттеуге арналған дауыс талдауы</h3>
+          <p>UCI Parkinson’s Telemonitoring деректер жиынын пайдаланып, дауыс жазбаларының акустикалық белгілерін зерттейтін прототип.</p>
+          <p class="project-contribution"><strong>Менің үлесім.</strong> Машиналық оқыту модельдеріне арналған деректерді шығару және алдын ала өңдеу процесімен жұмыс істеп, модельдерді әзірлеуге үлес қостым.</p>
+          <a href="https://github.com/Broski228/Telemonitoring-of-Parkinson-s-disease" aria-label="GitHub-та көру · Паркинсон ауруын зерттеуге арналған дауыс талдауы">GitHub-та көру</a>
+        </article>
+      </div>
+      <noscript>
+        <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
+          Осы бөлімді басқа тілде оқу · <a href="../ru/#projects" lang="ru" hreflang="ru">Русский</a> <a href="../#projects" lang="en" hreflang="en">English</a>
+        </nav>
+      </noscript>
+    </section>
+
+    <div class="editorial-group">
+      <section id="education" class="editorial-row" aria-labelledby="education-title" tabindex="-1">
         <h2 id="education-title">Білімім</h2>
-        <div class="entry">
-          <h3>ҚБТУ</h3>
-          <p>Мен ҚБТУ-да аппараттық және бағдарламалық қамтамасыз ету бағыты бойынша оқимын.</p>
-        </div>
-        <div class="entry">
-          <h3>№ 28 IT-лицейі</h3>
-          <p>Университетке дейін № 28 IT-лицейінде оқыдым.</p>
+        <div class="editorial-body">
+          <div class="entry">
+            <h3>ҚБТУ</h3>
+            <p>Мен ҚБТУ-да аппараттық және бағдарламалық қамтамасыз ету бағыты бойынша оқимын.</p>
+          </div>
+          <div class="entry">
+            <h3>№ 28 IT-лицейі</h3>
+            <p>Университетке дейін № 28 IT-лицейінде оқыдым.</p>
+          </div>
         </div>
         <noscript>
           <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
@@ -84,15 +100,17 @@
         </noscript>
       </section>
 
-      <section id="courses" class="content-section" aria-labelledby="courses-title" tabindex="-1">
+      <section id="courses" class="editorial-row" aria-labelledby="courses-title" tabindex="-1">
         <h2 id="courses-title">Таңдаулы пәндер</h2>
-        <div class="entry">
-          <h3>Машиналық оқыту</h3>
-          <p>Модель әзірлеуді, MLOps негіздерін және бизнес мақсаттарының машиналық оқытуға қатысты шешімдерге қалай әсер ететінін үйрендім.</p>
-        </div>
-        <div class="entry">
-          <h3>Деректерді жинау және алдын ала өңдеу</h3>
-          <p>Әртүрлі көздерден дерек алуды үйреніп, деректерді алдын ала өңдеу және талдау дағдыларымды жетілдірдім. Pandera, Apache Airflow және Apache Kafka құралдарымен жұмыс істедім.</p>
+        <div class="editorial-body">
+          <div class="entry">
+            <h3>Машиналық оқыту</h3>
+            <p>Модель әзірлеуді, MLOps негіздерін және бизнес мақсаттарының машиналық оқытуға қатысты шешімдерге қалай әсер ететінін үйрендім.</p>
+          </div>
+          <div class="entry">
+            <h3>Деректерді жинау және алдын ала өңдеу</h3>
+            <p>Әртүрлі көздерден дерек алуды үйреніп, деректерді алдын ала өңдеу және талдау дағдыларымды жетілдірдім. Pandera, Apache Airflow және Apache Kafka құралдарымен жұмыс істедім.</p>
+          </div>
         </div>
         <noscript>
           <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
@@ -100,65 +118,17 @@
           </nav>
         </noscript>
       </section>
+    </div>
 
-      <section id="projects" class="content-section" aria-labelledby="projects-title" tabindex="-1">
-        <h2 id="projects-title">Жобалар</h2>
-        <div class="projects">
-          <article class="project">
-            <h3>Қазақстандағы IT еңбек нарығын талдау</h3>
-            <p>Python бағдарламасы hh.kz сайтынан бос жұмыс орындары туралы деректерді жинайды, тазартады, қайталанатын жазбаларды алып тастайды және SQLite дерекқорына жүктейді.</p>
-            <p><strong>Менің үлесім.</strong> Деректерді жинау, тазарту және жүктеу қадамдарын автоматтандыру үшін Apache Airflow платформасында DAG құрдым. Оның 24 сағатта ең көбі бір рет орындалуын жоспарладым, журнал жүргізуді және сәтсіз аяқталған тапсырмаларды қайталауды баптадым. Жұмыс процесінің сәтті орындалғанын тексердім.</p>
-            <a href="https://github.com/Broski228/Kazakhstan-IT-Job-Market-Intelligence" aria-label="GitHub-та көру · Қазақстандағы IT еңбек нарығын талдау">GitHub-та көру</a>
-          </article>
-          <article class="project">
-            <h3>Паркинсон ауруын зерттеуге арналған дауыс талдауы</h3>
-            <p>UCI Parkinson’s Telemonitoring деректер жиынын пайдаланып, дауыс жазбаларының акустикалық белгілерін зерттейтін прототип.</p>
-            <p><strong>Менің үлесім.</strong> Машиналық оқыту модельдеріне арналған деректерді шығару және алдын ала өңдеу процесімен жұмыс істеп, модельдерді әзірлеуге үлес қостым.</p>
-            <a href="https://github.com/Broski228/Telemonitoring-of-Parkinson-s-disease" aria-label="GitHub-та көру · Паркинсон ауруын зерттеуге арналған дауыс талдауы">GitHub-та көру</a>
-          </article>
-        </div>
-        <noscript>
-          <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
-            Осы бөлімді басқа тілде оқу · <a href="../ru/#projects" lang="ru" hreflang="ru">Русский</a> <a href="../#projects" lang="en" hreflang="en">English</a>
-          </nav>
-        </noscript>
-      </section>
-
-      <section id="interests" class="content-section" aria-labelledby="interests-title" tabindex="-1">
-        <h2 id="interests-title">Қызығушылықтарым</h2>
-        <ul class="tags">
-          <li>Машиналық оқыту</li>
-          <li>Табиғи тілді өңдеу</li>
-          <li>Компьютерлік көру</li>
-          <li>Деректер инженериясы</li>
-        </ul>
-        <noscript>
-          <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
-            Осы бөлімді басқа тілде оқу · <a href="../ru/#interests" lang="ru" hreflang="ru">Русский</a> <a href="../#interests" lang="en" hreflang="en">English</a>
-          </nav>
-        </noscript>
-      </section>
-
-      <section id="achievements" class="content-section" aria-labelledby="achievements-title" tabindex="-1">
-        <h2 id="achievements-title">Жетістіктер</h2>
-        <h3>Хакатондарға қатысу</h3>
-        <ul class="events">
-          <li>Decentrathon 5.0</li>
-          <li>Decentrathon 6.0</li>
-          <li>Spectrum</li>
-          <li>NASA-ның онлайн хакатоны</li>
-        </ul>
-        <noscript>
-          <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
-            Осы бөлімді басқа тілде оқу · <a href="../ru/#achievements" lang="ru" hreflang="ru">Русский</a> <a href="../#achievements" lang="en" hreflang="en">English</a>
-          </nav>
-        </noscript>
-      </section>
-
-      <section id="activities" class="content-section" aria-labelledby="activities-title" tabindex="-1">
+    <div class="editorial-group">
+      <section id="activities" class="editorial-row" aria-labelledby="activities-title" tabindex="-1">
         <h2 id="activities-title">Университеттегі белсенділігім</h2>
-        <p>Мен KBTU_MOMENTS фотоклубының, студенттік өзін-өзі басқару ұйымының және SITE сенатының мүшесімін.</p>
-        <p>Бірінші курста Қызыл Жарты Ай ұйымының жұмысына шамамен екі ай қатыстым.</p>
+        <div class="editorial-body">
+          <ul class="activity-list">
+            <li>Мен KBTU_MOMENTS фотоклубының, студенттік өзін-өзі басқару ұйымының және SITE сенатының мүшесімін.</li>
+            <li>Бірінші курста Қызыл Жарты Ай ұйымының жұмысына шамамен екі ай қатыстым.</li>
+          </ul>
+        </div>
         <noscript>
           <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
             Осы бөлімді басқа тілде оқу · <a href="../ru/#activities" lang="ru" hreflang="ru">Русский</a> <a href="../#activities" lang="en" hreflang="en">English</a>
@@ -166,31 +136,76 @@
         </noscript>
       </section>
 
-      <section id="plans" class="content-section" aria-labelledby="plans-title" tabindex="-1">
+      <section id="achievements" class="editorial-row" aria-labelledby="achievements-title" tabindex="-1">
+        <h2 id="achievements-title">Жетістіктер</h2>
+        <div class="editorial-body">
+          <h3>Хакатондарға қатысу</h3>
+          <ul class="events">
+            <li>Decentrathon 5.0</li>
+            <li>Decentrathon 6.0</li>
+            <li>Spectrum</li>
+            <li>NASA-ның онлайн хакатоны</li>
+          </ul>
+        </div>
+        <noscript>
+          <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
+            Осы бөлімді басқа тілде оқу · <a href="../ru/#achievements" lang="ru" hreflang="ru">Русский</a> <a href="../#achievements" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+    </div>
+
+    <div class="editorial-single">
+      <section id="interests" class="editorial-row" aria-labelledby="interests-title" tabindex="-1">
+        <h2 id="interests-title">Қызығушылықтарым</h2>
+        <div class="editorial-body">
+          <ul class="interest-list">
+            <li>Машиналық оқыту</li>
+            <li>Табиғи тілді өңдеу</li>
+            <li>Компьютерлік көру</li>
+            <li>Деректер инженериясы</li>
+          </ul>
+        </div>
+        <noscript>
+          <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
+            Осы бөлімді басқа тілде оқу · <a href="../ru/#interests" lang="ru" hreflang="ru">Русский</a> <a href="../#interests" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+    </div>
+
+    <div class="editorial-single">
+      <section id="plans" class="editorial-row" aria-labelledby="plans-title" tabindex="-1">
         <h2 id="plans-title">Болашақ жоспарларым</h2>
-        <p>Бакалавриатты аяқтаған соң Еуропада жасанды интеллект немесе машиналық оқыту бағыты бойынша магистратурада оқуды жоспарлап отырмын. Машиналық оқыту немесе компьютерлік көру инженері болып жұмыс істегім келеді.</p>
+        <div class="editorial-body">
+          <p>Бакалавриатты аяқтаған соң Еуропада жасанды интеллект немесе машиналық оқыту бағыты бойынша магистратурада оқуды жоспарлап отырмын. Машиналық оқыту немесе компьютерлік көру инженері болып жұмыс істегім келеді.</p>
+        </div>
         <noscript>
           <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
             Осы бөлімді басқа тілде оқу · <a href="../ru/#plans" lang="ru" hreflang="ru">Русский</a> <a href="../#plans" lang="en" hreflang="en">English</a>
           </nav>
         </noscript>
       </section>
+    </div>
 
-      <section id="contact" class="content-section contact" aria-labelledby="contact-title" tabindex="-1">
+    <div class="editorial-single">
+      <section id="contact" class="editorial-row contact" aria-labelledby="contact-title" tabindex="-1">
         <h2 id="contact-title">Байланыс және құпиялық</h2>
-        <div class="contact-links">
-          <a class="button button-primary" href="https://www.linkedin.com/in/alinur-nurlan-31b11a333/">LinkedIn арқылы байланысу</a>
-          <a class="button" href="https://github.com/Broski228">GitHub-тағы әзірлеуші профилі</a>
+        <div class="editorial-body">
+          <div class="contact-links">
+            <a class="button button-primary" href="https://www.linkedin.com/in/alinur-nurlan-31b11a333/">LinkedIn арқылы байланысу</a>
+            <a class="button" href="https://github.com/Broski228">GitHub-тағы әзірлеуші профилі</a>
+          </div>
+          <h3>Құпиялық</h3>
+          <p class="privacy">Бұл сайтта аналитика құралдары мен келушілерді бақылауға арналған cookie файлдары қолданылмайды. Хостинг провайдері мен сыртқы сайттардың өз құпиялық ережелері бар.</p>
         </div>
-        <h3>Құпиялық</h3>
-        <p class="privacy">Бұл сайтта аналитика құралдары мен келушілерді бақылауға арналған cookie файлдары қолданылмайды. Хостинг провайдері мен сыртқы сайттардың өз құпиялық ережелері бар.</p>
         <noscript>
           <nav class="section-language" aria-label="Осы бөлімді басқа тілде оқу">
             Осы бөлімді басқа тілде оқу · <a href="../ru/#contact" lang="ru" hreflang="ru">Русский</a> <a href="../#contact" lang="en" hreflang="en">English</a>
           </nav>
         </noscript>
       </section>
-    </main>
-  </div>
+    </div>
+  </main>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 The portfolio introduces its author and gives visitors a shareable view of their education, work, activities, and plans in Kazakh, Russian, and English. Only user-supplied personal details and approved translations, links, and images may appear on the public site.
 
-The sitemap, layouts, and static architecture are approved. The first local version uses the owner's confirmed public content.
+The editorial redesign uses the owner's confirmed public content and the existing static architecture. The localized URLs and section IDs are shared with the baseline version.
 
 Development and testing take place locally. The portfolio owner handles hosting and deployment to InfinityFree.
 
@@ -11,12 +11,12 @@ Development and testing take place locally. The portfolio owner handles hosting 
 | Section | Shared ID | Content |
 |---|---|---|
 | About | `about` | Public display name and short introduction |
+| Projects | `projects` | Selected work, role, outcomes, and optional links |
 | Education | `education` | KBTU and previous school |
 | Selected Courses | `courses` | Course titles and takeaways |
-| Projects | `projects` | Selected work, role, outcomes, and optional links |
-| Interests | `interests` | Topics and activities of interest |
-| Achievements | `achievements` | Selected awards, certificates, or milestones |
 | Extracurricular Activities | `activities` | Clubs, volunteering, competitions, or other involvement |
+| Achievements | `achievements` | Selected awards, certificates, or milestones |
+| Interests | `interests` | Topics and activities of interest |
 | Future Plans | `plans` | Academic or professional goals |
 | Contact and Privacy | `contact` | LinkedIn as primary contact, GitHub as developer profile, and a short privacy statement |
 
@@ -24,11 +24,11 @@ Development and testing take place locally. The portfolio owner handles hosting 
 
 English lives at `/`, Kazakh at `/kk/`, and Russian at `/ru/`. Each route has its own static HTML document. The pages load shared CSS, an optional shared JavaScript enhancement, and any approved local images. InfinityFree serves the files from the domain's `htdocs` folder, with a root `index.html` and an `index.html` in each localized directory.
 
-The header offers **Қазақша**, **Русский**, and **English** on desktop and mobile. With JavaScript available, the current section is the last section whose heading has reached a reading line immediately below the sticky header. If no heading has reached it, use About. At the bottom of a scrollable page, use Contact and Privacy even if its heading cannot reach the line. Recalculate on scroll, layout changes such as resizing, and language-link activation. Resolve the section from the current scroll position even if an earlier section appears in the URL. Scrolling alone leaves the URL and browser history unchanged.
+The header offers **Қазақша**, **Русский**, and **English** on desktop and mobile. With JavaScript available, the current section is the last section whose top has reached a reading line below the sticky header and any open Sections panel. If no section has reached it, use About. At the bottom of a scrollable page, use Contact and Privacy even if its heading cannot reach the line. Recalculate on scroll, layout changes such as resizing, and language-link activation. Resolve the section from the current scroll position even if an earlier section appears in the URL. Scrolling alone leaves the URL and browser history unchanged.
 
 The switcher uses the same section ID in the destination language. For example, scrolling from `/ru/#education` to Projects and choosing Kazakh opens `/kk/#projects`. The browser resolves direct and reloaded fragment links, and shared CSS provides enough offset to keep the heading clear of the sticky header.
 
-With JavaScript disabled, the header language links open About in the selected language. Each section also exposes plain links to the same section in the other two languages. Section navigation and direct URLs continue to work. On mobile, a native disclosure exposes the section links without relying on JavaScript.
+With JavaScript disabled, the header language links open About in the selected language. Each section also exposes plain links to the same section in the other two languages. Section navigation and direct URLs continue to work. On desktop and mobile, a native disclosure exposes all section links without relying on JavaScript.
 
 ## Functional requirements
 
@@ -79,25 +79,25 @@ P0 requirements are release gates. P1 requirements apply when the relevant optio
 
 ## Planned test cases
 
-Use the local HTTP preview for all tests. Use Chromium by default and Firefox for T-16. Repeat T-01 through T-09 and T-19 with final content. Re-enable JavaScript after T-06 or T-07 before running a case that requires it. Check external link targets against the approved URLs without opening them. The actual-result column records the first local verification of the portfolio.
+Use the local HTTP preview for all tests. Use Chromium by default and Firefox for T-16. Repeat T-01 through T-09 and T-19 with final content. Re-enable JavaScript after T-06 or T-07 before running a case that requires it. Check external link targets against the approved URLs without opening them. The actual-result column records the editorial redesign checks.
 
 | Test ID | Case | Steps | Expected result | Actual result |
 |---|---|---|---|---|
 | T-01 | Language routes | Open `/`, `/kk/`, and `/ru/` in fresh tabs. Inspect the header and section navigation. | Each route loads its own language, shows both alternative languages, and includes navigation to all nine sections. | Pass. All three local routes and their section menus loaded in Chromium. |
 | T-02 | Switch from About | Open each language at the top. Choose each of the other two languages in turn, starting from the original route each time. | All six directions land at About with navigation labels in the destination language. | Pass. All six directions opened About in the selected language. |
-| T-03 | Switch after scrolling | For each starting language, load `#about`. Scroll each section heading to the reading line in turn, using the bottom of the page for Contact. Choose each alternative language, reopening the original route before each attempt. | Every destination path and fragment match the target language and scrolled-to section. The stale `#about` fragment does not override scroll position. | Pass. All 54 section and language combinations preserved position after scrolling, including the stale-fragment case. |
+| T-03 | Switch after scrolling | At 390 and 1440 px, load `#about` in each starting language. Scroll each section heading to the reading line in turn, using the bottom of the page for Contact. Choose each alternative language, reopening the original route before each attempt. | Every destination path and fragment match the target language and scrolled-to section. The stale `#about` fragment does not override scroll position. | Pass. All 108 section and language combinations across desktop and mobile preserved position, including the stale-fragment case. |
 | T-04 | Section boundary and resize | Open `/#education`. Scroll until the Projects heading is just below the reading line and switch to Kazakh. Repeat with the heading at the reading line. Repeat after resizing to 390 px and scrolling to the page bottom. | The first switch uses the preceding section, the second uses `#projects`, and the bottom switch uses `#contact`. Scrolling before switching leaves the original URL unchanged. | Pass. Checked both sides of the reading line, resize, and the bottom of the page. |
-| T-05 | Direct links and reload | In each language, open each of the nine section URLs in a fresh tab. Reload each URL. | Both loads show the specified section in the correct language with its heading clear of the sticky header. | Pass. All 27 localized section URLs opened and reloaded with visible headings. |
+| T-05 | Direct links and reload | At 390 and 1440 px, open each of the nine section URLs in all three languages. Reload each URL. | Both loads show the specified section in the correct language with its heading clear of the sticky header. | Pass. All 27 localized section URLs opened and reloaded with visible headings at both widths. |
 | T-06 | Desktop without JavaScript | Disable JavaScript and reload each route at 1440 px. Use a section link, follow both fallback language links from that section in separate attempts, then use a header language link. Open a fragment URL directly. | Section navigation and direct fragments work. The fallback links preserve the section, and the header link opens About in the selected language. | Pass. All three routes supported direct links, section navigation, and language fallback at 1440 px. |
 | T-07 | Mobile without JavaScript | Disable JavaScript. At 320 and 390 px, reload each route, open Sections, and select Projects then Contact. Open Sections again between selections as needed. Follow an in-section language link. | The mobile menu opens and its links navigate to the matching sections. The in-section language link opens the translated section. The menu fits the viewport. | Pass. All three routes supported the native menu and same-section links at 320 and 390 px. |
-| T-08 | Responsive layout | Open each language at 320, 390, 768, and 1440 px. Inspect the header, open the section menu where present, and scroll through the entire page. | Content and controls fit at every width without overlap or horizontal scrolling. | Pass. Checked all three languages at 320, 390, 768, and 1440 px. |
+| T-08 | Responsive layout | Open each language at 320, 390, 768, and 1440 px. Inspect the header, open the section menu where present, and scroll through the entire page. | Content and controls fit at every width without overlap or horizontal scrolling. | Pass. Checked all three languages at 320, 390, 768, and 1440 px. Contact and language controls stayed visible, and project cards stacked on phones. |
 | T-09 | Keyboard navigation | With JavaScript enabled, use only Tab, Shift+Tab, and keyboard activation at 390 and 1440 px. Operate section navigation and the language selector, then tab to each contact link when present. | Section and language controls can be reached and activated. Both contact links are reachable, focus stays visible, and anchored headings are readable below the header. | Pass. Checked keyboard navigation, switching, and contact focus at 390 and 1440 px. |
-| T-10 | Approved content | Compare all nine sections across the three languages with the approved copy. Check any supplied images, credits, and optional link targets. | All approved topics and material appear in the appropriate language. Published personal details, assets, and optional link targets match the approved material. | Pass. Reviewed supplied details against the copy and verified both project link targets across all languages. |
+| T-10 | Approved content | Compare all nine sections across the three languages with the approved copy. Check any supplied images, credits, and optional link targets. | All approved topics and material appear in the appropriate language. Published personal details, assets, and optional link targets match the approved material. | Pass. Verified all section copy and link targets against the baseline. The localized View projects link worked in each language. |
 | T-11 | Localized metadata | For each route, inspect the browser tab and the document source. Compare `lang`, `title`, and `meta name="description"` to the expected language and approved wording. Read the Kazakh and Russian labels and copy. | The language code, distinct localized title and meta description, and text all match the version. Kazakh and Russian characters display correctly. | Pass. Verified localized titles, descriptions, language codes, and Cyrillic copy. |
-| T-12 | Contrast and image text | Measure foreground and background contrast for body text, headings, and links. Inspect each published image's `alt` attribute across the three routes. | Ratios meet 4.5:1 for normal text and 3:1 for large text. Informative images have localized descriptions and decorative images have empty `alt` attributes. If no images were supplied, the contrast check still runs. | Pass. The minimum checked text contrast was 6.72:1. No images were supplied. |
+| T-12 | Contrast and image text | Measure foreground and background contrast for body text, headings, and links. Inspect each published image's `alt` attribute across the three routes. | Ratios meet 4.5:1 for normal text and 3:1 for large text. Informative images have localized descriptions and decorative images have empty `alt` attributes. If no images were supplied, the contrast check still runs. | Pass. The minimum checked text contrast was 7.33:1. No portfolio images were supplied. |
 | T-13 | Professional contact | On each route, navigate to Contact. Inspect the link labels, order, and URLs in the local document. | LinkedIn appears first as the primary contact and GitHub is labeled as the developer profile. Both labels are localized and the URLs match FR-08. | Pass. Both approved URLs and localized labels were present in each language. |
 | T-14 | Privacy copy and browser behavior | In a clean browser session, open each route and inspect requests and storage. Use section navigation and switch language. Read each privacy statement and compare it with observed portfolio behavior. | The portfolio initiates no analytics, tracking cookies, third-party asset requests, or form submissions. The approved localized statement describes the portfolio and distinguishes hosting and external-link behavior. | Pass. No third-party requests, cookies, browser storage, or forms observed. Reviewed all three privacy statements. |
-| T-15 | Mobile transfer budget | In local preview, set the viewport to 390 px and disable the browser cache in developer tools. Clear the request log, load each language route from a cold cache, and record total transferred bytes after requests settle without scrolling. | Each route transfers at most 500,000 bytes. | Pass. English 20,555 bytes, Kazakh 23,581 bytes, Russian 23,411 bytes in local preview. |
+| T-15 | Mobile transfer budget | In local preview, set the viewport to 390 px and disable the browser cache in developer tools. Clear the request log, load each language route from a cold cache, and record total transferred bytes after requests settle without scrolling. | Each route transfers at most 500,000 bytes. | Pass. English 21,172 bytes, Kazakh 24,160 bytes, Russian 24,037 bytes in local preview. |
 | T-16 | Second browser | In Firefox with JavaScript enabled, test `/ru/#projects` directly at 1440 and 390 px. Use section navigation to reach Education, scroll to Courses, and switch to Kazakh. Repeat the switch by keyboard. | The direct link opens at Projects, Courses opens in Kazakh with its heading visible, and the layout and controls work at both widths. | Partial. Edge passed at 390 and 1440 px. Firefox was unavailable locally. |
 | T-17 | Missing page | In local preview, open `/portfolio-missing-test-page/` and `/kk/portfolio-missing-test-page/` in a browser. Inspect the final document response in the network panel. | Both requests end with HTTP 404 and show a clear missing-page message. | Pass. Both local missing-page paths returned HTTP 404 with a clear message. |
 | T-18 | Upload package | Check for `index.html` at the root and in both localized directories. Serve the package root locally and load each language. Inspect asset requests, then open `/kk/#projects` and switch to Russian. | All internal assets load from the local preview origin using HTTPS-compatible URLs. The switch opens `/ru/#projects`. | Pass. The static upload root, local assets, and localized section switch worked. |
@@ -110,47 +110,11 @@ Use the local HTTP preview for all tests. Use Chromium by default and Firefox fo
 
 ## Layouts
 
-### Desktop
+**Desktop.** A compact top bar contains the section shortcuts, the full Sections menu, and the language switcher. The introduction and View projects link lead directly into two side-by-side project cards. Education and courses share one group, and campus activities and hackathons share another. LinkedIn and GitHub appear in Contact.
 
-```text
-+----------------------------------------------------------------+
-| Display name                         Қазақша  Русский  English |
-+------------------------+---------------------------------------+
-| Section links          | About                  Portrait*      |
-| About                  | Short introduction                    |
-| Education              | Education                             |
-| Selected Courses       | Selected Courses                      |
-| Projects               | Projects and optional images         |
-| Interests              | Interests                             |
-| Achievements           | Achievements                          |
-| Activities             | Extracurricular Activities            |
-| Future Plans           | Future Plans                          |
-| Contact                | Professional contact and privacy      |
-+------------------------+---------------------------------------+
-```
+**Mobile.** The top bar keeps Contact, the Sections menu, and all three language options visible. The introduction, project cards, and remaining content stack in one column.
 
-### Mobile
-
-```text
-+--------------------------------+
-| Display name          Sections |
-| Қазақша     Русский    English |
-+--------------------------------+
-| About                          |
-| Introduction and portrait*     |
-| Education                      |
-| Selected Courses               |
-| Projects                       |
-| Interests                      |
-| Achievements                   |
-| Extracurricular Activities     |
-| Future Plans                   |
-| Professional contact           |
-| Privacy statement              |
-+--------------------------------+
-```
-
-The portrait is optional. The mobile Sections disclosure shows all nine links. Each content section has its own heading and anchor at both sizes.
+Each grouped section retains its own heading and anchor. The Sections menu lists all nine anchors on both layouts.
 
 ## Diagrams and design decisions
 

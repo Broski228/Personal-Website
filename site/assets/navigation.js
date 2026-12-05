@@ -1,8 +1,10 @@
 const header = document.querySelector('.site-header');
-const mobileMenu = document.querySelector('.mobile-nav');
-const sections = [...document.querySelectorAll('main > section[id]')];
+const sectionMenu = document.querySelector('.section-menu');
+const menuPanel = sectionMenu.querySelector('nav');
+const sections = [...document.querySelectorAll('main section[id]')];
+const sectionsFromEnd = sections.slice().reverse();
 const languageLinks = [...document.querySelectorAll('.language-links a')];
-const sectionLinks = [...document.querySelectorAll('.section-links a')];
+const sectionLinks = [...document.querySelectorAll('.primary-nav a, .section-links a')];
 
 function currentSection() {
   if (window.scrollY <= 1) return sections[0];
@@ -10,11 +12,11 @@ function currentSection() {
   const viewportBottom = window.scrollY + document.documentElement.clientHeight;
   if (viewportBottom >= document.documentElement.scrollHeight - 1) return sections.at(-1);
 
-  const headingInset = sections[1].querySelector('h2').getBoundingClientRect().top
-    - sections[1].getBoundingClientRect().top;
-  const readingLine = header.getBoundingClientRect().bottom + headingInset + 1;
-  for (const section of sections.slice(1).reverse()) {
-    if (section.querySelector('h2').getBoundingClientRect().top <= readingLine) return section;
+  const headerBottom = (sectionMenu.open ? menuPanel : header).getBoundingClientRect().bottom;
+  const anchorGap = parseFloat(getComputedStyle(sections[0]).scrollMarginTop);
+  const readingLine = headerBottom + anchorGap + 1;
+  for (const section of sectionsFromEnd) {
+    if (section.getBoundingClientRect().top <= readingLine) return section;
   }
   return sections[0];
 }
@@ -43,13 +45,14 @@ window.addEventListener('hashchange', scheduleNavigationUpdate);
 window.addEventListener('pageshow', scheduleNavigationUpdate);
 for (const link of languageLinks) link.addEventListener('click', updateNavigation);
 
-mobileMenu.addEventListener('click', (event) => {
-  if (event.target.closest('.section-links a')) mobileMenu.open = false;
+header.addEventListener('click', (event) => {
+  if (event.target.closest('a[href^="#"]')) sectionMenu.open = false;
 });
-mobileMenu.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && mobileMenu.open) {
-    mobileMenu.open = false;
-    mobileMenu.querySelector('summary').focus();
+sectionMenu.addEventListener('toggle', scheduleNavigationUpdate);
+header.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sectionMenu.open) {
+    sectionMenu.open = false;
+    sectionMenu.querySelector('summary').focus({ preventScroll: true });
   }
 });
 scheduleNavigationUpdate();
