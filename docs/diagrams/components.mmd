@@ -1,0 +1,23 @@
+flowchart LR
+    Visitor[Visitor] --> Browser[Web browser]
+
+    subgraph Hosting[InfinityFree htdocs]
+        EN["English HTML /"]
+        KK["Kazakh HTML /kk/"]
+        RU["Russian HTML /ru/"]
+        CSS[Shared stylesheet]
+        JS[Optional section detection script]
+        Assets[Approved local images]
+        Anchors[Matching section IDs and plain language links]
+
+        EN & KK & RU --> CSS
+        EN & KK & RU --> JS
+        EN & KK & RU --> Assets
+        EN & KK & RU -.-> Anchors
+    end
+
+    Browser --> EN
+    Browser --> KK
+    Browser --> RU
+    Browser -->|Primary professional contact| LinkedIn[LinkedIn]
+    Browser -->|Developer profile| GitHub[GitHub]

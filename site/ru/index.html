@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alinur | Портфолио</title>
+  <meta name="description" content="Портфолио Alinur, студента КБТУ по направлению «Вычислительная техника и программное обеспечение». Проекты и участие в жизни университета.">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <script src="../assets/navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#about">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true"></span>Alinur</a>
+      <details class="mobile-nav">
+        <summary>Разделы</summary>
+        <nav aria-label="Разделы">
+          <ul class="section-links">
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#education">Образование</a></li>
+            <li><a href="#courses">Курсы</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#interests">Интересы</a></li>
+            <li><a href="#achievements">Достижения</a></li>
+            <li><a href="#activities">Деятельность</a></li>
+            <li><a href="#plans">Планы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+      </details>
+      <nav class="language-links" aria-label="Язык">
+        <a href="../kk/" lang="kk" hreflang="kk">Қазақша</a>
+        <span lang="ru" aria-current="page">Русский</span>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Разделы">
+        <h2>Разделы</h2>
+        <ul class="section-links">
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#education">Образование</a></li>
+          <li><a href="#courses">Курсы</a></li>
+          <li><a href="#projects">Проекты</a></li>
+          <li><a href="#interests">Интересы</a></li>
+          <li><a href="#achievements">Достижения</a></li>
+          <li><a href="#activities">Деятельность</a></li>
+          <li><a href="#plans">Планы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="about" class="hero" aria-labelledby="about-title" tabindex="-1">
+        <h1 id="about-title">Alinur</h1>
+        <p>Студент КБТУ по направлению «Вычислительная техника и программное обеспечение»</p>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#about" lang="kk" hreflang="kk">Қазақша</a> <a href="../#about" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="education" class="content-section" aria-labelledby="education-title" tabindex="-1">
+        <h2 id="education-title">Образование</h2>
+        <div class="entry">
+          <h3>КБТУ</h3>
+          <p>Я учусь в КБТУ по направлению «Вычислительная техника и программное обеспечение».</p>
+        </div>
+        <div class="entry">
+          <h3>IT-лицей № 28</h3>
+          <p>До поступления в университет я учился в IT-лицее № 28.</p>
+        </div>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#education" lang="kk" hreflang="kk">Қазақша</a> <a href="../#education" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="courses" class="content-section" aria-labelledby="courses-title" tabindex="-1">
+        <h2 id="courses-title">Избранные курсы</h2>
+        <div class="entry">
+          <h3>Машинное обучение</h3>
+          <p>Я изучил разработку моделей, MLOps и то, как бизнес-цели влияют на решения в машинном обучении.</p>
+        </div>
+        <div class="entry">
+          <h3>Сбор и предобработка данных</h3>
+          <p>Я научился извлекать данные из разных источников и улучшил навыки предобработки и анализа данных. Получил опыт работы с Pandera, Apache Airflow и Apache Kafka.</p>
+        </div>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#courses" lang="kk" hreflang="kk">Қазақша</a> <a href="../#courses" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="projects" class="content-section" aria-labelledby="projects-title" tabindex="-1">
+        <h2 id="projects-title">Проекты</h2>
+        <div class="projects">
+          <article class="project">
+            <h3>Анализ рынка IT-вакансий Казахстана</h3>
+            <p>Программа на Python собирает вакансии с hh.kz, очищает данные, удаляет дубликаты и загружает записи в SQLite.</p>
+            <p><strong>Мой вклад.</strong> Я создал DAG в Apache Airflow, чтобы автоматизировать сбор, очистку и загрузку данных. Я настроил запуск не чаще одного раза в 24 часа, журналирование и повторные попытки при сбоях задач, а затем проверил, что процесс выполняется успешно.</p>
+            <a href="https://github.com/Broski228/Kazakhstan-IT-Job-Market-Intelligence" aria-label="Смотреть на GitHub · Анализ рынка IT-вакансий Казахстана">Смотреть на GitHub</a>
+          </article>
+          <article class="project">
+            <h3>Анализ голоса для исследования болезни Паркинсона</h3>
+            <p>Исследовательский прототип для изучения акустических признаков голосовых записей на наборе данных UCI Parkinson’s Telemonitoring.</p>
+            <p><strong>Мой вклад.</strong> Я работал над извлечением и предобработкой данных для моделей машинного обучения и участвовал в разработке моделей.</p>
+            <a href="https://github.com/Broski228/Telemonitoring-of-Parkinson-s-disease" aria-label="Смотреть на GitHub · Анализ голоса для исследования болезни Паркинсона">Смотреть на GitHub</a>
+          </article>
+        </div>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#projects" lang="kk" hreflang="kk">Қазақша</a> <a href="../#projects" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="interests" class="content-section" aria-labelledby="interests-title" tabindex="-1">
+        <h2 id="interests-title">Интересы</h2>
+        <ul class="tags">
+          <li>Машинное обучение</li>
+          <li>Обработка естественного языка</li>
+          <li>Компьютерное зрение</li>
+          <li>Инженерия данных</li>
+        </ul>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#interests" lang="kk" hreflang="kk">Қазақша</a> <a href="../#interests" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="achievements" class="content-section" aria-labelledby="achievements-title" tabindex="-1">
+        <h2 id="achievements-title">Достижения</h2>
+        <h3>Участие в хакатонах</h3>
+        <ul class="events">
+          <li>Decentrathon 5.0</li>
+          <li>Decentrathon 6.0</li>
+          <li>Spectrum</li>
+          <li>Онлайн-хакатон NASA</li>
+        </ul>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#achievements" lang="kk" hreflang="kk">Қазақша</a> <a href="../#achievements" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="activities" class="content-section" aria-labelledby="activities-title" tabindex="-1">
+        <h2 id="activities-title">Внеучебная деятельность</h2>
+        <p>Я участвую в работе фотоклуба KBTU_MOMENTS, студенческого самоуправления и сената SITE.</p>
+        <p>На первом курсе я около двух месяцев участвовал в деятельности Красного Полумесяца.</p>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#activities" lang="kk" hreflang="kk">Қазақша</a> <a href="../#activities" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="plans" class="content-section" aria-labelledby="plans-title" tabindex="-1">
+        <h2 id="plans-title">Планы</h2>
+        <p>После бакалавриата я планирую поступить в магистратуру в Европе по направлению искусственного интеллекта или машинного обучения. Я хочу работать инженером по машинному обучению или компьютерному зрению.</p>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#plans" lang="kk" hreflang="kk">Қазақша</a> <a href="../#plans" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+
+      <section id="contact" class="content-section contact" aria-labelledby="contact-title" tabindex="-1">
+        <h2 id="contact-title">Контакты и конфиденциальность</h2>
+        <div class="contact-links">
+          <a class="button button-primary" href="https://www.linkedin.com/in/alinur-nurlan-31b11a333/">Связаться в LinkedIn</a>
+          <a class="button" href="https://github.com/Broski228">Профиль разработчика на GitHub</a>
+        </div>
+        <h3>Конфиденциальность</h3>
+        <p class="privacy">На этом сайте нет аналитики и файлов cookie для отслеживания. У хостинг-провайдера и внешних сайтов действуют свои правила конфиденциальности.</p>
+        <noscript>
+          <nav class="section-language" aria-label="Читать этот раздел на другом языке">
+            Читать этот раздел на другом языке · <a href="../kk/#contact" lang="kk" hreflang="kk">Қазақша</a> <a href="../#contact" lang="en" hreflang="en">English</a>
+          </nav>
+        </noscript>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

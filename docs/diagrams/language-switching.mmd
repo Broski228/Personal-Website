@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as Current localized page
+    participant Script as Section detection script
+    participant Browser
+    participant Host as InfinityFree
+
+    Visitor->>Page: Scroll to Projects
+    alt JavaScript is enabled
+        Visitor->>Page: Choose Kazakh in the header
+        Page->>Script: Resolve the section at the reading line
+        Script-->>Page: projects
+        Page->>Browser: Follow /kk/#projects
+    else JavaScript is disabled
+        Visitor->>Page: Choose Kazakh within Projects
+        Page->>Browser: Follow /kk/#projects
+    end
+    Browser->>Host: Request /kk/
+    Host-->>Browser: Return the Kazakh HTML page
+    Browser->>Browser: Resolve the projects anchor
+    Browser-->>Visitor: Show Kazakh Projects below the header
